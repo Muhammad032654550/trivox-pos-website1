@@ -4,7 +4,50 @@
   "notes": "First public release of TRIVOX POS.",
   "apk": "",
   "size": "",
+  "minAndroid": "",
   "phone": "",
   "whatsapp": "",
-  "history": []
+  "email": "",
+  "address": "",
+  "hours": "",
+  "social": {
+    "facebook": "",
+    "instagram": "",
+    "youtube": "",
+    "tiktok": ""
+  },
+  "announce": {
+    "on": false,
+    "text": "",
+    "link": ""
+  },
+  "hero": {
+    "tag": "",
+    "title": "",
+    "sub": ""
+  },
+  "theme": {
+    "accent": "",
+    "glow": ""
+  },
+  "pre": {
+    "on": true,
+    "once": false,
+    "sub": ""
+  },
+  "sections": {},
+  "seo": {
+    "title": "",
+    "desc": ""
+  },
+  "maint": {
+    "on": false,
+    "text": ""
+  },
+  "footer": "",
+  "plans": [],
+  "faq": [],
+  "shots": [],
+  "history": [],
+  "keyHash": ""
 }
