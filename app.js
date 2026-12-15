@@ -205,7 +205,7 @@ $("dlc").onclick=function(){
 };
 function gh(path,opt,tok,base){
   opt.headers=Object.assign({Authorization:"Bearer "+tok,Accept:"application/vnd.github+json"},opt.headers||{});
-  return fetch((base||"https://api.github.com")+path,opt).then(function(r){return r.text().then(function(t){var j={};try{j=JSON.parse(t)}catch(e){}if(!r.ok)throw{status:r.status,message:j.message||("HTTP "+r.status)};return j})});
+  var host=base||"https://api.github.com";return fetch(host+path,opt).then(function(r){return r.text().then(function(t){var j={};try{j=JSON.parse(t)}catch(e){}if(!r.ok)throw{status:r.status,message:j.message||("HTTP "+r.status)};return j})},function(){throw{net:true,message:"Could not reach "+host.replace("https://","")+". Open the admin from your github.io site (not the preview link or a file on your computer), check that github.com opens on this device, and turn off any VPN or ad blocker for this page."}});
 }
 function putFile(repo,br,tok,path,b64,msg){
   var p="/repos/"+repo+"/contents/"+path;
@@ -227,7 +227,13 @@ $("pub").onclick=function(){
     step=gh("/repos/"+repo+"/releases",{method:"POST",body:JSON.stringify({tag_name:tag,name:"TRIVOX POS "+v,body:V("nt")})},tok)
       .catch(function(e){if(e.status===422)return gh("/repos/"+repo+"/releases/tags/"+tag,{},tok);throw e})
       .then(function(rel){say("Uploading APK…");return gh("/repos/"+repo+"/releases/"+rel.id+"/assets?name="+encodeURIComponent("TRIVOX-POS-"+v+".apk"),{method:"POST",headers:{"Content-Type":"application/vnd.android.package-archive"},body:f},tok,"https://uploads.github.com")})
-      .then(function(as){return{url:as.browser_download_url,size:(f.size/1048576).toFixed(1)+" MB"}});
+      .then(function(as){return{url:as.browser_download_url,size:(f.size/1048576).toFixed(1)+" MB"}})
+      .catch(function(e){
+        if(!(e&&e.net))throw e;
+        say("Release upload is blocked here. Saving the APK in your repository instead…");
+        var pth="downloads/TRIVOX-POS-"+v+".apk";
+        return b64File(f).then(function(b){return putFile(repo,br,tok,pth,b,"Add APK "+v)}).then(function(){return{url:new URL(pth,location.href.split("#")[0]).href,size:(f.size/1048576).toFixed(1)+" MB"}});
+      });
   }else step=Promise.resolve({url:lk,size:""});
   var added=[];
   step.then(function(r){
