@@ -133,6 +133,7 @@ var amsg=$("amsg"),workHist=[],workShots=[];
 function say(t,e){amsg.textContent=t;amsg.className="msg"+(e?" e":"")}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k)||"";localStorage.setItem(k,v)}catch(e){return""}}
 function sha(t){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join("")})}
+function repoNorm(t){return String(t||"").trim().replace(/^https?:\/\/(www\.)?github\.com\//i,"").replace(/\.git$/i,"").replace(/\/+$/,"").split("/").slice(0,2).join("/")}
 function V(id,x){var n=$(id);if(x===undefined)return n.value.trim();n.value=x||""}
 function plansToText(p){return(p||[]).map(function(x){return[x.name,x.price,x.period||"",(x.features||[]).join("; "),x.featured?"*":""].join(" | ")}).join("\n")}
 function textToPlans(t){return t.split("\n").map(function(l){var a=l.split("|").map(function(x){return x.trim()});if(!a[0]||!a[1])return null;return{name:a[0],price:a[1],period:a[2]||"",features:(a[3]||"").split(";").map(function(x){return x.trim()}).filter(Boolean),featured:a[4]==="*"}}).filter(Boolean)}
@@ -213,8 +214,8 @@ function putFile(repo,br,tok,path,b64,msg){
 }
 function b64File(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(",")[1])};r.onerror=rej;r.readAsDataURL(f)})}
 $("pub").onclick=function(){
-  var repo=V("gr"),br=V("gb")||"main",tok=V("gt"),v=V("ver"),f=$("apk").files[0],lk=V("lnk"),shs=Array.prototype.slice.call($("shf").files),btn=$("pub");
-  if(!/^[\w.-]+\/[\w.-]+$/.test(repo))return say("Open the GitHub & security tab and enter the repository as owner/name.",1);
+  var repo=repoNorm(V("gr")),br=V("gb")||"main",tok=V("gt"),v=V("ver"),f=$("apk").files[0],lk=V("lnk"),shs=Array.prototype.slice.call($("shf").files),btn=$("pub");
+  if(!/^[\w.-]+\/[\w.-]+$/.test(repo))return say("Repository not recognised. In the GitHub & security tab enter your GitHub username, a slash, then the repository name. Example: ali123/trivox-pos",1);
   if(!tok)return say("Paste your GitHub token in the GitHub & security tab, or use Download config.json.",1);
   if((f||lk)&&!v)return say("Enter a version number for the new file.",1);
   if(lk&&!okUrl(lk))return say("The link must start with https://",1);
@@ -248,7 +249,7 @@ function dash(){
   var cs=(JSON.stringify(c).length/1024).toFixed(1)+" KB";
   var hidden=Object.keys(c.sections||{}).length;
   [["Live version",c.version||"None"],["Last published",fmtDate(c.date)||"Never"],["Screenshots",(c.shots||[]).length],["Pricing plans",(c.plans||[]).length],["Old versions",(c.history||[]).length],["Hidden sections",hidden],["Site status",(c.maint||{}).on?"Maintenance":"Online"],["Config size",cs]].forEach(function(p){var d=el("div",null,"dc");d.appendChild(el("small",p[0]));d.appendChild(el("b",String(p[1])));g.appendChild(d)});
-  var repo=V("gr")||ls("tvx_repo"),h=$("dgHint");
+  var repo=repoNorm(V("gr")||ls("tvx_repo")),h=$("dgHint");
   if(!/^[\w.-]+\/[\w.-]+$/.test(repo)){h.textContent="Add your repository in GitHub & security to see APK download numbers.";return}
   fetch("https://api.github.com/repos/"+repo+"/releases").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rs){
     var n=0;rs.forEach(function(r){(r.assets||[]).forEach(function(a){n+=a.download_count||0})});
