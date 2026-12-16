@@ -1,8 +1,8 @@
 {
-  "version": "1.0.0",
-  "date": "2026-12-15",
-  "notes": "First public release of TRIVOX POS.",
-  "apk": "https://github.com/Muhammad032654550/trivox-pos-website1/releases/download/trivoxpos/app-debug.apk",
+  "version": "1.0.4",
+  "date": "2026-12-16",
+  "notes": "Public release of TRIVOX POS.",
+  "apk": "https://github.com/Muhammad032654550/trivox-pos-website1/releases/download/trivoxpos/TRIVOX.POS.1.0.4",
   "size": "",
   "minAndroid": "",
   "phone": "+923264088500",
@@ -51,6 +51,12 @@
     "shots/1797401750543-0-2.PNG",
     "shots/1797401753755-1-11.PNG"
   ],
-  "history": [],
+  "history": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-15",
+      "apk": "https://github.com/Muhammad032654550/trivox-pos-website1/releases/download/trivoxpos/app-debug.apk"
+    }
+  ],
   "keyHash": ""
 }
