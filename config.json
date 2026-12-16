@@ -47,7 +47,10 @@
   "footer": "",
   "plans": [],
   "faq": [],
-  "shots": [],
+  "shots": [
+    "shots/1797401750543-0-2.PNG",
+    "shots/1797401753755-1-11.PNG"
+  ],
   "history": [],
   "keyHash": ""
 }
