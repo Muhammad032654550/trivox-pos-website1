@@ -424,6 +424,14 @@ function pushSeo(repo,br,tok,cfg){
   }).then(function(){return true});
 }
 $("seoPush").onclick=function(){$("pub").click()};
+$("seoCheck").onclick=function(){
+  var u=normUrl(V("su"))||autoSite();if(!u)return say("Enter your website address first.",1);
+  say("Checking…");var out=[];
+  function chk(name,test){return fetch(u+name+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok){out.push("✗ "+name+": not found (HTTP "+r.status+"). Upload it, or press Save & update SEO files.");return}return r.text().then(function(t){out.push(test(t))})},function(){out.push("✗ "+name+": could not be loaded from "+u+name+". Check the address, that the site is live, and that this admin is opened from the same site.")})}
+  chk("sitemap.xml",function(t){if(/YOURNAME/.test(t))return"✗ sitemap.xml still has the placeholder address. Press Save & update SEO files.";if(t.indexOf("<urlset")<0)return"✗ sitemap.xml is not a valid sitemap file.";var m=t.match(/<loc>([^<]+)<\/loc>/);return m&&m[1]===u?"✓ sitemap.xml is live and lists "+u:"✗ sitemap.xml lists "+(m?m[1]:"no page")+" but your address is "+u+". Press Save & update SEO files."})
+  .then(function(){return chk("robots.txt",function(t){return/Disallow:\s*\/\s*$/m.test(t)?"✗ robots.txt blocks search engines. Tick “Allow Google…” and update SEO files.":t.indexOf(u+"sitemap.xml")>-1?"✓ robots.txt is live and points to the sitemap":"✗ robots.txt does not point to your sitemap. Press Save & update SEO files."})})
+  .then(function(){var bad=out.some(function(x){return x.charAt(0)==="✗"});say(out.join("\n")+(bad?"":"\n\nAll good. In Search Console submit just: sitemap.xml"),bad)});
+};
 
 /* github connection: enter once */
 ["gr","gb","gt"].forEach(function(id){$(id).addEventListener("input",saveConn)});
