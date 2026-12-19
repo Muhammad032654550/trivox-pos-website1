@@ -28,3 +28,19 @@ Edit `KEY` at the top of `app.js`.
 
 ## New in this version
 Dashboard (with APK download count), Design (brand colours, loading screen options, footer text), Sections (show/hide), SEO and maintenance mode, and a live preview window (Desktop/Tablet/Mobile) that updates as you type.
+
+## v4 notes
+- The real app screens live in `shots/`. Replace or add screens from the admin panel (Screenshots tab) and edit captions there.
+- GitHub setup is one time: open the admin from your github.io address, the repository is filled in automatically; paste the token once and press "Save & test connection". It is remembered on that device. Tick "Keep me signed in" to skip the key for 30 days.
+
+## SEO and Google Search Console (v7)
+Included: SEO meta tags, Open Graph / Twitter share card (`og-image.png`), JSON-LD structured data (app, organization, website, FAQ), `robots.txt`, `sitemap.xml` (with screenshots), web manifest, app icons and a branded `404.html`.
+
+1. In the admin open **SEO & status**, check **Your website address** (for example `https://yourname.github.io/trivox-pos/`) and press **Save & update SEO files**. This rewrites the sitemap, robots file and page tags with your real address. It also runs every time you publish.
+2. Go to https://search.google.com/search-console and add a **URL-prefix** property with that same address.
+3. Choose a verification method:
+   - **HTML tag**: copy only the `content` code and paste it into **Verification tag code**, then update SEO files, then press Verify.
+   - **HTML file**: paste the file name (like `google1234abcd.html`) into **Verification file name**, update SEO files, then press Verify.
+4. In Search Console open **Sitemaps** and submit `sitemap.xml`.
+5. Open **URL inspection**, paste your address and press **Request indexing**.
+Google usually lists a new site within a few days to a few weeks.

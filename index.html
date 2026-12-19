@@ -2,17 +2,39 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>TRIVOX POS – Fast billing, live stock and online backup</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="TRIVOX POS is an Android point-of-sale app with fast checkout, inventory, reports, receipt printing and automatic online backup. Download the latest version.">
 <meta name="theme-color" content="#030917">
+<meta name="color-scheme" content="dark">
+<meta name="application-name" content="TRIVOX POS">
+<meta name="apple-mobile-web-app-title" content="TRIVOX POS">
 <link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<!--SEO-START-->
+<title>TRIVOX POS – Restaurant, café &amp; shop POS app for Android</title>
+<meta name="description" content="TRIVOX POS is an Android point-of-sale app with floor and tables, kitchen display, menu and stock, reports, VIP loyalty, printers and cloud backup. Download the latest version.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TRIVOX POS">
+<meta property="og:title" content="TRIVOX POS – Restaurant, café &amp; shop POS app for Android">
+<meta property="og:description" content="Tables, kitchen display, stock, reports and cloud backup in one fast Android POS app.">
+<meta property="og:image" content="og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TRIVOX POS – Restaurant, café &amp; shop POS app for Android">
+<meta name="twitter:description" content="Tables, kitchen display, stock, reports and cloud backup in one fast Android POS app.">
+<meta name="twitter:image" content="og-image.png">
+<script type="application/ld+json" id="ld">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"TRIVOX POS","applicationCategory":"BusinessApplication","operatingSystem":"Android"}</script>
+<!--SEO-END-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<noscript><style>#pre{display:none!important}body.loading{overflow:auto!important}.rv,.hero>*{opacity:1!important;transform:none!important}.w i{transform:none!important}</style></noscript>
 </head>
 <body class="loading">
+<a class="skip" href="#main">Skip to content</a>
 <div id="mnt" hidden><img src="logo-lg.png" alt=""><div class="wm">TRIVOX</div><p id="mntText">We are making improvements and will be back soon.</p></div>
 <a class="totop" id="totop" href="#top" aria-label="Back to top">↑</a>
 
@@ -29,60 +51,81 @@
 </div>
 
 <div class="prog" id="prog"></div>
+<div class="cglow" id="cglow" aria-hidden="true"></div>
 
 <div id="ann" hidden><a id="annLink" href="#download"><span id="annText"></span></a></div>
 <nav aria-label="Main">
   <a href="#top" class="brand"><img src="logo.png" alt=""><span class="wm">TRIVOX</span></a>
-  <a class="l" href="#features">Features</a><a class="l" href="#backup">Backup</a><a class="l" href="#how">How it works</a><a class="l" href="#faq">FAQ</a><a class="l" href="#contact">Contact</a>
+  <a class="l" href="#features">Features</a><a class="l" href="#shots">Screens</a><a class="l" href="#backup">Backup</a><a class="l" href="#how">How it works</a><a class="l" href="#faq">FAQ</a><a class="l" href="#contact">Contact</a>
   <a class="btn w s" href="#download">Download</a>
 </nav>
 
+<main id="main">
 <header class="hero" id="top">
   <canvas id="net" aria-hidden="true"></canvas>
   <div class="orb"><div class="beam"></div></div>
   <span class="tag"><i></i><span id="heroTag">Android POS for busy counters</span></span>
   <h1 id="heroTitle">Ring up every sale in seconds</h1>
   <p class="sub" id="heroSub">The billing app that keeps your shop moving: quick checkout, live stock, clear reports and automatic online backup on one device.</p>
-  <div class="row"><a class="btn p" href="#download">Download the app</a><a class="btn g" href="#features">See features</a></div>
+  <div class="row"><a class="btn p mag" href="#download">Download the app</a><a class="btn g mag" href="#features">See features</a></div>
   <div class="ver" data-ver>Checking for the latest version…</div>
   <div class="scroll" aria-hidden="true"><i></i></div>
 </header>
 
 <div class="marq" aria-hidden="true"><div class="mt">
-  <span>Fast checkout</span><span>Online backup</span><span>Live inventory</span><span>Sales reports</span><span>Receipt printing</span><span>Offline mode</span><span>Staff roles</span><span>Barcode scanning</span>
-  <span>Fast checkout</span><span>Online backup</span><span>Live inventory</span><span>Sales reports</span><span>Receipt printing</span><span>Offline mode</span><span>Staff roles</span><span>Barcode scanning</span>
+  <span>Floor &amp; tables</span><span>Kitchen display</span><span>Orders &amp; reports</span><span>Menu &amp; stock</span><span>Shift &amp; cash</span><span>VIP loyalty</span><span>Printers</span><span>Cloud backup</span>
+  <span>Floor &amp; tables</span><span>Kitchen display</span><span>Orders &amp; reports</span><span>Menu &amp; stock</span><span>Shift &amp; cash</span><span>VIP loyalty</span><span>Printers</span><span>Cloud backup</span>
+</div></div>
+
+<div class="stats" id="stats"><div class="wrap sg">
+  <div class="stat rv"><b data-count="10">0</b><span>modules in one app</span></div>
+  <div class="stat rv"><b data-count="4">0</b><span>staff roles with PIN sign-in</span></div>
+  <div class="stat rv"><b data-count="3">0</b><span>export formats: Excel, CSV, JSON</span></div>
+  <div class="stat rv"><b data-count="2">0</b><span>backup layers: Cloud and Drive</span></div>
 </div></div>
 
 <section id="features"><div class="wrap">
   <span class="tag rv"><i></i><span data-ver-long>Latest version</span></span>
   <h2 class="rv" id="featHead">Latest TRIVOX POS: everything a counter needs</h2>
-  <p class="lead rv">Built for speed at the till and clarity at closing time.</p>
+  <p class="lead rv">From the first table to the final report, every screen is built for speed.</p>
   <div class="grid">
-    <div class="fc rv"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><h3>Fast checkout</h3><p>Search or scan, add items and take payment in a few taps.</p></div>
-    <div class="fc rv hl"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 010-8 5 5 0 019.6-1.3A4.5 4.5 0 0117 18z"/><path d="M12 11v6m0-6-2.5 2.5M12 11l2.5 2.5"/></svg><h3>Online backup</h3><p>Sales, stock and customers are backed up to the cloud automatically. Restore on a new device anytime.</p></div>
-    <div class="fc rv"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg><h3>Live inventory</h3><p>Stock drops with every sale, and low items are flagged before you run out.</p></div>
-    <div class="fc rv"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>Sales reports</h3><p>Daily, weekly and monthly totals by item, category and cashier.</p></div>
-    <div class="fc rv"><svg viewBox="0 0 24 24"><path d="M3 5v14M7 5v14M11 5v14M15 5v14M19 5v14M21 5v14"/></svg><h3>Barcode scanning</h3><p>Scan with the camera or a Bluetooth scanner and the item is in the cart.</p></div>
-    <div class="fc rv"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-8h16v8h-2M6 14h12v7H6z"/></svg><h3>Receipt printing</h3><p>Print customer receipts on a compatible thermal printer.</p></div>
-    <div class="fc rv"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 100-6M22 20c0-3-2-5-4-5"/></svg><h3>Staff roles</h3><p>Give cashiers and managers the access that fits their job.</p></div>
-    <div class="fc rv"><svg viewBox="0 0 24 24"><path d="M2 8a15 15 0 0120 0M5 12a10 10 0 0114 0M8.5 15.5a5 5 0 017 0M12 19h.01M3 3l18 18"/></svg><h3>Offline mode</h3><p>Lost your connection? Keep billing and sync when you are back.</p></div>
-    <div class="fc rv"><svg viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg><h3>Discounts and tax</h3><p>Apply item or bill discounts and set tax rules once.</p></div>
-    <div class="fc rv"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg><h3>Customer accounts</h3><p>Keep credit balances and see what each customer owes.</p></div>
-    <div class="fc rv"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg><h3>Expense tracking</h3><p>Record shop expenses so your profit figure is the real one.</p></div>
-    <div class="fc rv"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><h3>Secure sign-in</h3><p>PIN-protected access so only your team can open the till.</p></div>
+    <div class="fc rv"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><h3>Floor &amp; tables</h3><p>A live floor map shows every table: available, occupied, pre-bill, reserved or cleaning.</p></div>
+    <div class="fc rv"><svg viewBox="0 0 24 24"><path d="M6 14a4 4 0 112-7.5A5 5 0 0118 8a4 4 0 010 8H6z"/><path d="M7 19h10"/></svg><h3>Kitchen display</h3><p>Orders reach each station with colour timers, so you can see what is running late.</p></div>
+    <div class="fc rv"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>Orders &amp; reports</h3><p>Daily pulse against yesterday, hourly sales, tender mix and your top-selling items.</p></div>
+    <div class="fc rv"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg><h3>Menu &amp; stock</h3><p>SKUs, categories, low-stock alerts, reorder slips and shelf labels in one catalog.</p></div>
+    <div class="fc rv hl"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 010-8 5 5 0 019.6-1.3A4.5 4.5 0 0117 18z"/><path d="M12 11v6m0-6-2.5 2.5M12 11l2.5 2.5"/></svg><h3>Cloud backup</h3><p>Cloud Live sync plus a Backup Drive keep your shop data safe and easy to restore.</p></div>
+    <div class="fc rv"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg><h3>Shift &amp; cash</h3><p>Open and close shifts, track the cash drawer and record expenses.</p></div>
+    <div class="fc rv"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><h3>VIP loyalty</h3><p>Reward regular customers and see who your best guests are.</p></div>
+    <div class="fc rv"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-8h16v8h-2M6 14h12v7H6z"/></svg><h3>Printers</h3><p>Print receipts, kitchen slips and A4 reports on your own printers.</p></div>
+    <div class="fc rv"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v6h-4v-2M14 18h2"/></svg><h3>Shop &amp; table QR</h3><p>Share a shop QR and print a QR code for every table.</p></div>
+    <div class="fc rv"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><h3>Staff PIN &amp; roles</h3><p>Owner, cashier, waiter and kitchen sign in with a 4-digit PIN and see only their screens.</p></div>
+    <div class="fc rv"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg><h3>Import &amp; export</h3><p>Bring your menu in and send reports out as Excel (A4), CSV or JSON.</p></div>
+    <div class="fc rv"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 010 7"/></svg><h3>Alerts &amp; dark mode</h3><p>Sound alerts for new orders and a dark mode for late shifts.</p></div>
   </div>
 </div></section>
 
-<section class="dk2" id="backup"><div class="wrap two">
+<section class="dk2" id="shots"><div class="wrap">
+  <span class="tag rv"><i></i>Real app screens</span>
+  <h2 class="rv">See the real app</h2>
+  <p class="lead rv">Straight from TRIVOX POS. Tap a screen to explore it.</p>
+  <div class="show rv">
+    <div class="stabs" id="shotTabs" role="tablist"></div>
+    <div class="swin"><div class="simg" id="shotStage"></div><button class="sarr p" id="shPrev" type="button" aria-label="Previous screen">‹</button><button class="sarr n" id="shNext" type="button" aria-label="Next screen">›</button><span class="scnt" id="shotCnt"></span><span class="szoom">Tap to enlarge</span></div>
+    <div class="sdots" id="shotDots"></div>
+    <p class="sdesc" id="shotDesc"></p>
+  </div>
+</div></section>
+
+<section id="backup"><div class="wrap two">
   <div>
-    <span class="tag rv"><i></i>New: Online backup</span>
+    <span class="tag rv"><i></i>Cloud backup &amp; restore</span>
     <h2 class="rv" style="text-align:left;margin-left:0">Your shop’s data, always safe in the cloud</h2>
-    <p class="rv" style="color:var(--mut);margin-bottom:22px">A broken phone should never mean lost sales. TRIVOX POS backs up in the background, so your records are waiting when you need them.</p>
+    <p class="rv" style="color:var(--mut);margin-bottom:22px">A lost phone should never mean lost sales. Sign in on a new device and your shop comes back as it was.</p>
     <ul class="ticks rv">
-      <li>Automatic backup whenever you are online</li>
-      <li>Restore everything on a new device</li>
-      <li>Keeps working offline and backs up when it reconnects</li>
-      <li>Sales, stock, customers and settings all included</li>
+      <li>Cloud Live sync backs up your shop as you work</li>
+      <li>Menu, logo, QR codes, orders, expenses and shifts restore automatically</li>
+      <li>A separate Backup Drive gives you a copy you control</li>
+      <li>Staff on other devices stay signed in after a restore</li>
     </ul>
   </div>
   <div class="bk rv" aria-hidden="true">
@@ -95,44 +138,42 @@
       <path d="M290 120a28 28 0 010-56 36 36 0 0169-10 30 30 0 013 66z" fill="#0a1738" stroke="url(#g)" stroke-width="2.5" transform="translate(0,6)"/>
       <path d="m305 92 12 12 24-26" fill="none" stroke="#5ce1ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
-    <div class="chip c1">Backup complete</div><div class="chip c2">Data synced</div>
+    <div class="chip c1">Cloud Live</div><div class="chip c2">Backups restored</div>
   </div>
 </div></section>
 
-<section id="how"><div class="wrap">
+<section class="dk2" id="how"><div class="wrap">
+  <span class="tag rv"><i></i>Simple setup</span>
   <h2 class="rv">Up and selling in three steps</h2>
-  <p class="lead rv">No hardware to wait for. Use the Android device you already have.</p>
+  <p class="lead rv">Use the Android device you already have.</p>
   <div class="steps">
     <div class="st rv"><b>1</b><h3>Download</h3><p>Get the latest APK from this page and install it on your Android device.</p></div>
-    <div class="st rv"><b>2</b><h3>Set up your shop</h3><p>Add your items, tax and staff. Import stock or scan it in.</p></div>
-    <div class="st rv"><b>3</b><h3>Start selling</h3><p>Bill customers, print receipts and let backup handle the rest.</p></div>
+    <div class="st rv"><b>2</b><h3>Set up your shop</h3><p>Add your menu, tables and staff. Import your items from Excel or CSV.</p></div>
+    <div class="st rv"><b>3</b><h3>Start selling</h3><p>Take orders, send them to the kitchen and let cloud backup handle the rest.</p></div>
   </div>
 </div></section>
 
-<section class="dk2" id="reports"><div class="wrap two">
+<section id="reports"><div class="wrap two">
   <div class="dash rv" aria-hidden="true">
     <div class="dh"><i></i><i></i><i></i><span>Today’s sales</span></div>
     <div class="bars"><u style="--h:38%"></u><u style="--h:55%"></u><u style="--h:42%"></u><u style="--h:78%"></u><u style="--h:60%"></u><u style="--h:92%"></u><u style="--h:70%"></u></div>
-    <div class="kp"><span>Bills<b>Live</b></span><span>Low stock<b>Alerts</b></span><span>Profit<b>Clear</b></span></div>
+    <div class="kp"><span>Orders<b>Live</b></span><span>Peak hour<b>Tracked</b></span><span>Profit<b>Clear</b></span></div>
   </div>
   <div>
+    <span class="tag rv"><i></i>Reports</span>
     <h2 class="rv" style="text-align:left;margin-left:0">Know your numbers before you close</h2>
-    <p class="rv" style="color:var(--mut);margin-bottom:22px">See what sold, what is running low and what you earned, without a calculator or a notebook.</p>
-    <ul class="ticks rv"><li>Best-selling items and slow movers</li><li>Cashier-wise and shift-wise totals</li><li>Expenses and profit in one place</li><li>Share or export reports when you need them</li></ul>
+    <p class="rv" style="color:var(--mut);margin-bottom:22px">See what sold, what you earned and when your busiest hour was, without a calculator or a notebook.</p>
+    <ul class="ticks rv"><li>Today’s pulse compared with yesterday</li><li>Hourly sales and your peak hour</li><li>Tender mix across cash, card, bank and online</li><li>Top-selling items and staff performance</li><li>Export to Excel (A4) or print a report</li></ul>
   </div>
-</div></section>
-
-<section class="dk2" id="shots" hidden><div class="wrap">
-  <h2 class="rv">See it in action</h2><p class="lead rv">A look at the app on a real device.</p>
-  <div class="track rv" id="shotTrack"></div>
 </div></section>
 
 <section class="light" id="uses"><div class="wrap">
+  <span class="tag rv"><i></i>Who it’s for</span>
   <h2 class="rv">One app, many counters</h2>
   <p class="lead rv">Set it up the way your business sells.</p>
   <div class="uses">
     <div class="rv"><h3>Retail shops</h3><p>Barcodes, discounts and fast repeat sales.</p></div>
-    <div class="rv"><h3>Restaurants and cafés</h3><p>Quick orders and tidy daily totals.</p></div>
+    <div class="rv"><h3>Restaurants and cafés</h3><p>Tables, kitchen display and one-tap bills.</p></div>
     <div class="rv"><h3>Pharmacies</h3><p>Track stock and know what to reorder.</p></div>
     <div class="rv"><h3>Mini marts</h3><p>Handle a steady queue without slowing down.</p></div>
     <div class="rv"><h3>Bakeries and sweets</h3><p>Bill by weight or piece and watch daily stock.</p></div>
@@ -148,6 +189,7 @@
 </div></section>
 
 <section id="download"><div class="wrap">
+  <span class="tag rv"><i></i>Download</span>
   <h2 class="rv">Get the latest TRIVOX POS</h2>
   <p class="lead rv">Always the newest build, straight from this page.</p>
   <div class="dl rv" aria-live="polite">
@@ -162,18 +204,20 @@
 </div></section>
 
 <section id="faq" style="padding-top:20px"><div class="wrap">
+  <span class="tag rv"><i></i>FAQ</span>
   <h2 class="rv">Questions, answered</h2><p class="lead rv">Quick answers before you install.</p>
   <div class="faq" id="faqList">
     <details class="rv"><summary>How do I install the app?</summary><p>Download the APK above, open it on your Android device and allow installs from this source if asked.</p></details>
-    <details class="rv"><summary>How does online backup work?</summary><p>When your device is online, TRIVOX POS saves your data to the cloud in the background. Sign in on a new device to restore it.</p></details>
-    <details class="rv"><summary>How do I update to a new version?</summary><p>Come back to this page, download the newest file and install it over your current app. Your data stays in place.</p></details>
-    <details class="rv"><summary>Can I use it without internet?</summary><p>Yes. Keep billing offline and everything syncs and backs up when you reconnect.</p></details>
-    <details class="rv"><summary>Which printers and scanners work?</summary><p>Compatible thermal receipt printers and Bluetooth barcode scanners. Contact us to check your model first.</p></details>
-    <details class="rv"><summary>Can several staff use it?</summary><p>Yes. Add cashiers and managers with their own sign-ins and access levels.</p></details>
+    <details class="rv"><summary>How does cloud backup work?</summary><p>Cloud Live keeps your shop data backed up as you work. Sign in on a new device and your menu, orders, expenses and shifts are restored.</p></details>
+    <details class="rv"><summary>How do I update to a new version?</summary><p>Come back to this page, download the newest file and install it over your current app.</p></details>
+    <details class="rv"><summary>Can several staff use it?</summary><p>Yes. Owner, cashier, waiter and kitchen staff each sign in with their own PIN and see the screens for their role.</p></details>
+    <details class="rv"><summary>Which printers work?</summary><p>The Printers screen handles receipts, kitchen slips and reports. Contact us to check your printer model first.</p></details>
+    <details class="rv"><summary>Can I move my menu in from a spreadsheet?</summary><p>Yes. Import your menu, and export items or reports as Excel (A4), CSV or JSON.</p></details>
   </div>
 </div></section>
 
 <section class="dk2" id="contact"><div class="wrap">
+  <span class="tag rv"><i></i>Contact</span>
   <h2 class="rv">Talk to us</h2>
   <p class="lead rv">Need help with setup or a demo? Reach out and we will respond.</p>
   <div class="cbox rv">
@@ -186,17 +230,31 @@
 
 <div class="cta" id="cta"><h2 class="rv">Ready to speed up your counter?</h2><p class="lead rv" style="margin-bottom:30px">Download TRIVOX POS and make your first sale today.</p><a class="btn w" href="#download">Download the app</a></div>
 
-<footer><div class="wrap"><span class="brand"><img src="logo.png" alt=""><span class="wm">TRIVOX</span> POS</span><span class="row soc" id="fSocial" style="justify-content:flex-start"></span><span id="fText">© 2026 TRIVOX. All rights reserved.</span></div></footer>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fb"><span class="brand"><img src="logo.png" alt="TRIVOX logo"><span class="wm">TRIVOX</span> POS</span><p>Restaurant, café and shop POS for Android. Tables, kitchen display, stock, reports and cloud backup.</p><div class="row soc" id="fSocial" style="justify-content:flex-start"></div></div>
+      <div class="fnav" role="navigation" aria-label="Footer"><h4>Explore</h4><a href="#features">Features</a><a href="#shots">Screens</a><a href="#backup">Cloud backup</a><a href="#how">How it works</a><a href="#faq">FAQ</a></div>
+      <div><h4>Get started</h4><a href="#download">Download the app</a><a href="#contact">Contact us</a></div>
+      <div><h4>Contact</h4><span id="fPhone">Number coming soon</span><a id="fMail" hidden></a></div>
+    </div>
+    <div class="fbot"><span id="fText">© 2026 TRIVOX. All rights reserved.</span></div>
+  </div>
+</footer>
+<a class="mcta" id="mcta" href="#download">Download TRIVOX POS</a>
 
 <div id="adm" aria-hidden="true">
   <div class="ap" id="gate">
     <h2>Admin access</h2><p class="lead">Enter your access key to manage the site.</p>
     <label for="key">Access key</label><input id="key" type="password" inputmode="numeric" autocomplete="off">
+    <label class="ck" style="margin-top:16px"><input type="checkbox" id="rem" checked> Keep me signed in on this device for 30 days</label>
     <div class="row l"><button class="btn p" id="unlock">Unlock</button><a class="btn g" href="#top">Back to site</a></div>
     <div class="msg e" id="gmsg"></div>
   </div>
   <div class="ap wide" id="panel" style="display:none">
-    <div class="ah"><h2>Admin panel</h2><div class="row"><a class="btn g s" href="#top">View site</a><button class="btn g s" id="logout">Log out</button></div></div>
+    <div class="ah"><div><h2>Admin panel</h2><span class="conn" id="conn">GitHub: checking…</span></div><div class="row"><a class="btn g s" href="#top">View site</a><button class="btn g s" id="logout">Log out</button></div></div>
     <p class="lead">Edit anything, preview it, then publish. Changes go live on your GitHub site.</p>
     <div class="tabs" role="tablist">
       <button class="tab on" data-t="dsh">Dashboard</button><button class="tab" data-t="rel">Release</button><button class="tab" data-t="con">Contact</button><button class="tab" data-t="cnt">Content</button><button class="tab" data-t="des">Design</button><button class="tab" data-t="sec">Sections</button><button class="tab" data-t="shp">Screenshots</button><button class="tab" data-t="pln">Plans</button><button class="tab" data-t="faq">FAQ</button><button class="tab" data-t="his">Versions</button><button class="tab" data-t="seo">SEO &amp; status</button><button class="tab" data-t="set">GitHub &amp; security</button>
@@ -213,6 +271,9 @@
       <label for="nt">What’s new</label><textarea id="nt"></textarea>
       <label for="apk">APK file (uploaded to a GitHub Release)</label><input id="apk" type="file" accept=".apk,application/vnd.android.package-archive">
       <label for="lnk">Or paste a direct download link (https)</label><input id="lnk" placeholder="https://…">
+      <div class="dc" style="margin-top:18px"><small>APK currently on the site</small><span id="apkNow" style="word-break:break-all;font-size:14px"></span></div>
+      <div class="row l" style="margin-top:12px"><button class="btn g s" id="apkClr" type="button">Clear selected file</button><button class="btn g s" id="apkRm" type="button">Remove current APK from site</button></div>
+      <label class="ck" style="margin-top:12px"><input type="checkbox" id="apkDel"> Also delete the file from GitHub (needs the token)</label>
       <p class="hint" id="relHint"></p>
     </div>
 
@@ -238,6 +299,10 @@
       <label class="ck" style="margin-top:20px"><input type="checkbox" id="pe" checked> Show the TRIVOX loading screen</label>
       <label class="ck" style="margin-top:10px"><input type="checkbox" id="po"> Show it only once per visit</label>
       <label for="ps">Loading screen subtitle</label><input id="ps" placeholder="POS TERMINAL">
+      <p class="hint" style="margin-top:22px"><b>Effects</b></p>
+      <label class="ck" style="margin-top:8px"><input type="checkbox" id="fxn" checked> Moving dots in the hero</label>
+      <label class="ck" style="margin-top:8px"><input type="checkbox" id="fxg" checked> Cursor glow</label>
+      <label class="ck" style="margin-top:8px"><input type="checkbox" id="fxt" checked> 3D tilt on cards and screens</label>
       <label for="ft">Footer text</label><input id="ft" placeholder="© 2026 TRIVOX. All rights reserved.">
     </div>
 
@@ -247,15 +312,24 @@
     </div>
 
     <div class="pane" data-p="seo">
+      <label for="su">Your website address (used for the sitemap and Google)</label><input id="su" placeholder="https://yourname.github.io/trivox-pos/">
+      <label for="sn">Business name</label><input id="sn" placeholder="TRIVOX">
       <label for="se">Page title (shown in browser tab and Google)</label><input id="se" placeholder="TRIVOX POS – Fast billing, live stock and online backup">
       <label for="sd">Search description</label><textarea id="sd"></textarea>
+      <label class="ck" style="margin-top:18px"><input type="checkbox" id="ix" checked> Allow Google and other search engines to list this site</label>
+      <p class="hint" style="margin-top:22px"><b>Google Search Console</b> (add either one)</p>
+      <label for="gsc">Verification tag code (from the “HTML tag” method)</label><input id="gsc" placeholder="Only the code, e.g. aBcD123…">
+      <label for="gf">Verification file name (from the “HTML file” method)</label><input id="gf" placeholder="google1234567890abcdef.html">
+      <label for="bg">Bing Webmaster verification code (optional)</label><input id="bg">
+      <div class="row l" style="margin-top:14px"><button class="btn p s" id="seoPush" type="button">Save &amp; update SEO files</button></div>
+      <p class="hint">Updating writes your sitemap, robots file, Google verification and share tags to the site. It also runs automatically when you publish.</p>
       <label class="ck" style="margin-top:22px"><input type="checkbox" id="mn"> Maintenance mode (visitors see a “back soon” screen)</label>
       <label for="mt">Maintenance message</label><input id="mt" placeholder="We are making improvements and will be back soon.">
       <p class="hint">You can still open the admin panel while maintenance mode is on.</p>
     </div>
 
     <div class="pane" data-p="shp">
-      <p class="hint">Add app screenshots. They appear in a gallery on the site. Needs the GitHub token.</p>
+      <p class="hint">These appear in the “See the real app” gallery. The first one is also used in the hero. Edit captions, remove or add screens. New uploads need the GitHub token.</p>
       <label for="shf">Add screenshots (PNG or JPG)</label><input id="shf" type="file" accept="image/png,image/jpeg,image/webp" multiple>
       <div class="hlist" id="shList"></div>
     </div>
@@ -276,9 +350,11 @@
     </div>
 
     <div class="pane" data-p="set">
-      <label for="gr">Repository (owner/name)</label><input id="gr" placeholder="yourusername/trivox-pos">
+      <p class="hint" style="margin-top:0">Enter these <b>one time</b>. They are saved on this device, so you will not be asked again. If the site runs on github.io the repository is filled in for you.</p>
+      <label for="gr">Repository (username/name or the GitHub link)</label><input id="gr" placeholder="yourusername/trivox-pos">
       <div class="cols"><div><label for="gb">Branch</label><input id="gb" value="main"></div><div><label for="gt">Personal access token</label><input id="gt" type="password" autocomplete="off" placeholder="github_pat_…"></div></div>
-      <p class="hint">The token stays only in this browser. Create it with Contents: read and write.</p>
+      <div class="row l" style="margin-top:14px"><button class="btn p s" id="gtest" type="button">Save &amp; test connection</button><button class="btn g s" id="gforget" type="button">Forget token on this device</button></div>
+      <p class="hint">The token stays only in this browser and is never written to the site files.</p>
       <label for="nk">New access key (leave empty to keep the current one)</label><input id="nk" type="password" inputmode="numeric" autocomplete="off" placeholder="At least 4 digits">
       <label for="ci">Import a config.json</label><input id="ci" type="file" accept="application/json,.json">
     </div>
@@ -288,6 +364,8 @@
     <div class="cur" id="cur"></div>
   </div>
 </div>
+
+<div id="lb" hidden><button id="lbx" type="button" aria-label="Close">×</button><img id="lbi" alt=""><p id="lbc"></p></div>
 
 <div id="pvm" hidden>
   <div class="pvh"><b>Live preview</b><div class="row"><button class="btn g s" data-w="100%">Desktop</button><button class="btn g s" data-w="820px">Tablet</button><button class="btn g s" data-w="390px">Mobile</button><button class="btn g s" id="pvr">Refresh</button><button class="btn p s" id="pvx">Close</button></div></div>

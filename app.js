@@ -1,7 +1,8 @@
 (function(){
 "use strict";
 var KEY="1432",ROUTE="#trivox-admin";
-var DEFAULT={version:"",date:"",notes:"",apk:"",size:"",minAndroid:"",phone:"",whatsapp:"",email:"",address:"",hours:"",social:{},announce:{on:false,text:"",link:""},theme:{},pre:{},sections:{},seo:{},maint:{},footer:"",hero:{},plans:[],faq:[],shots:[],history:[],keyHash:""};
+var DEFSHOTS=[{src:"shots/floor-tables.jpg",title:"Floor & tables",desc:"A live floor map with table status, open bills and a QR code for every table."},{src:"shots/kitchen-display.jpg",title:"Kitchen display",desc:"Orders reach each station with colour timers, so nothing waits too long."},{src:"shots/menu-stock.jpg",title:"Menu & stock",desc:"SKUs, categories, low-stock alerts, reorder slips, shelf labels and Excel, CSV or JSON export."},{src:"shots/reports.jpg",title:"Reports",desc:"Daily pulse, net profit, average ticket, tender mix and your top-selling items."},{src:"shots/staff-signin.jpg",title:"Staff sign-in",desc:"Quick-switch staff or enter a 4-digit PIN. Cloud backups restore automatically on a new device."}];
+var DEFAULT={repo:"",fx:{},shots:DEFSHOTS,version:"",date:"",notes:"",apk:"",size:"",minAndroid:"",phone:"",whatsapp:"",email:"",address:"",hours:"",social:{},announce:{on:false,text:"",link:""},theme:{},pre:{},sections:{},seo:{},maint:{},footer:"",hero:{},plans:[],faq:[],history:[],keyHash:""};
 var CFG=DEFAULT;
 var $=function(i){return document.getElementById(i)};
 var PREVIEW=location.hash==="#preview";
@@ -74,9 +75,103 @@ document.querySelectorAll(".fc").forEach(function(c){c.addEventListener("pointer
   draw();
 })();
 
+/* ---------- SEO ---------- */
+function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function normUrl(u){u=String(u||"").trim();if(!u)return"";if(!/^https?:\/\//i.test(u))u="https://"+u;return u.replace(/[?#].*$/,"").replace(/\/?$/,"/")}
+function autoSite(){return /^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/i.test(location.hostname)?location.origin+location.pathname.replace(/[^\/]*$/,""):""}
+function absUrl(u,src){return /^https?:/i.test(src)?src:u+src.replace(/^\.?\//,"")}
+function ldGraph(c,u){
+  var se=c.seo||{},faq=[].slice.call(document.querySelectorAll("#faqList details")).map(function(d){return{"@type":"Question","name":d.querySelector("summary").textContent,"acceptedAnswer":{"@type":"Answer","text":d.querySelector("p").textContent}}});
+  var desc=se.desc||DOC.d,shots=nshots(c.shots).map(function(x){return absUrl(u,x.src)});
+  var app={"@type":"SoftwareApplication","@id":u+"#app","name":"TRIVOX POS","applicationCategory":"BusinessApplication","operatingSystem":"Android","description":desc,"url":u,"image":u+"og-image.png","screenshot":shots};
+  if(c.version)app.softwareVersion=c.version;if(okUrl(c.apk))app.downloadUrl=c.apk;if(c.minAndroid)app.operatingSystem="Android "+c.minAndroid+"+";
+  var org={"@type":"Organization","@id":u+"#org","name":se.name||"TRIVOX","url":u,"logo":u+"icon-512.png"};
+  if(c.phone)org.contactPoint={"@type":"ContactPoint","telephone":c.phone,"contactType":"customer support"};
+  var so=c.social||{},sa=["facebook","instagram","youtube","tiktok"].map(function(k){return so[k]}).filter(okUrl);if(sa.length)org.sameAs=sa;
+  var g=[app,org,{"@type":"WebSite","name":"TRIVOX POS","url":u}];
+  if(faq.length)g.push({"@type":"FAQPage","mainEntity":faq});
+  return{"@context":"https://schema.org","@graph":g};
+}
+function seoBlock(c,u){
+  var se=c.seo||{},t=se.title||DOC.t,d=se.desc||DOC.d,img=u+"og-image.png",idx=se.index!==false,L=[];
+  L.push("<title>"+esc(t)+"</title>");L.push('<meta name="description" content="'+esc(d)+'">');
+  L.push('<meta name="robots" content="'+(idx?"index,follow,max-image-preview:large":"noindex,nofollow")+'">');
+  L.push('<link rel="canonical" href="'+esc(u)+'">');
+  L.push('<meta property="og:type" content="website">','<meta property="og:site_name" content="TRIVOX POS">','<meta property="og:url" content="'+esc(u)+'">','<meta property="og:title" content="'+esc(t)+'">','<meta property="og:description" content="'+esc(d)+'">','<meta property="og:image" content="'+esc(img)+'">','<meta property="og:image:width" content="1200">','<meta property="og:image:height" content="630">');
+  L.push('<meta name="twitter:card" content="summary_large_image">','<meta name="twitter:title" content="'+esc(t)+'">','<meta name="twitter:description" content="'+esc(d)+'">','<meta name="twitter:image" content="'+esc(img)+'">');
+  if(se.gsc)L.push('<meta name="google-site-verification" content="'+esc(se.gsc)+'">');
+  if(se.bing)L.push('<meta name="msvalidate.01" content="'+esc(se.bing)+'">');
+  L.push('<script type="application/ld+json" id="ld">'+JSON.stringify(ldGraph(c,u)).replace(/</g,"\\u003c")+"<\/script>");
+  return L.join("\n");
+}
+function seoRuntime(c){
+  if(PREVIEW)return;var se=c.seo||{},u=normUrl(se.url)||autoSite();if(!u)return;
+  var l=document.querySelector('link[rel=canonical]');if(!l){l=document.createElement("link");l.rel="canonical";document.head.appendChild(l)}l.href=u;
+  var r=document.querySelector('meta[name=robots]');if(r)r.content=se.index===false?"noindex,nofollow":"index,follow,max-image-preview:large";
+  var ld=$("ld");if(ld)try{ld.textContent=JSON.stringify(ldGraph(c,u))}catch(e){}
+}
+
+/* ---------- effects ---------- */
+(function(){
+  var fine=window.matchMedia&&matchMedia("(pointer:fine)").matches;
+  /* word reveal */
+  document.querySelectorAll("h2.rv:not([id])").forEach(function(h){
+    var t=h.textContent.trim().split(/\s+/);h.textContent="";
+    t.forEach(function(w,i){var sp=el("span",null,"w"),n=el("i",w);n.style.setProperty("--i",i);sp.appendChild(n);h.appendChild(sp);h.appendChild(document.createTextNode(" "))})});
+  /* counters */
+  var cn=document.querySelectorAll("[data-count]");
+  function count(n){var to=+n.getAttribute("data-count"),t0=null;if(reduce){n.textContent=to;return}
+    function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1300);n.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+  if("IntersectionObserver" in window){var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){count(e.target);io2.unobserve(e.target)}})},{threshold:.6});cn.forEach(function(n){io2.observe(n)})}else cn.forEach(count);
+  if(reduce||!fine)return;
+  /* cursor glow */
+  var g=$("cglow"),gx=0,gy=0,gr=0;
+  addEventListener("pointermove",function(e){gx=e.clientX;gy=e.clientY;g.style.opacity=1;if(!gr)gr=requestAnimationFrame(function(){g.style.transform="translate3d("+gx+"px,"+gy+"px,0)";gr=0})},{passive:true});
+  document.addEventListener("pointerleave",function(){g.style.opacity=0});
+  /* hero orb parallax */
+  addEventListener("scroll",function(){var y=Math.min(scrollY,900),o=document.querySelector(".orb");if(o)o.style.marginBottom=(-y*.18)+"px"},{passive:true});
+  /* card + screen tilt */
+  document.querySelectorAll(".fc").forEach(function(c){
+    c.addEventListener("pointerenter",function(){if(FXT)c.classList.add("tilting")});
+    c.addEventListener("pointermove",function(e){if(!FXT)return;var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform="perspective(900px) rotateX("+(-y*8)+"deg) rotateY("+(x*8)+"deg) translateY(-4px)"});
+    c.addEventListener("pointerleave",function(){c.classList.remove("tilting");c.style.transform=""})});
+  var sw=document.querySelector(".swin");
+  if(sw){sw.addEventListener("pointermove",function(e){if(!FXT)return;var r=sw.getBoundingClientRect();sw.style.setProperty("--ty",(((e.clientX-r.left)/r.width-.5)*5)+"deg");sw.style.setProperty("--tx",(-((e.clientY-r.top)/r.height-.5)*4)+"deg")});sw.addEventListener("pointerleave",function(){sw.style.setProperty("--tx","0deg");sw.style.setProperty("--ty","0deg")})}
+  /* magnetic buttons */
+  document.querySelectorAll(".mag").forEach(function(b){
+    b.addEventListener("pointermove",function(e){var r=b.getBoundingClientRect();b.style.transform="translate("+((e.clientX-r.left-r.width/2)*.18)+"px,"+((e.clientY-r.top-r.height/2)*.3-2)+"px)"});
+    b.addEventListener("pointerleave",function(){b.style.transform=""})});
+})();
+
+/* ---------- gallery controls + lightbox ---------- */
+(function(){
+  function step(d){if(showGo&&showN>1)showGo((showI+d+showN)%showN)}
+  $("shPrev").onclick=function(e){e.stopPropagation();step(-1)};
+  $("shNext").onclick=function(e){e.stopPropagation();step(1)};
+  var lb=$("lb");
+  function lbShow(){var x=showList[showI];if(!x)return;$("lbi").src=x.src;$("lbi").alt=x.title||"";$("lbc").textContent=(x.title||"")+(x.desc?" · "+x.desc:"");lb.hidden=false}
+  var sw=document.querySelector(".swin"),sx=null,moved=false;
+  sw.addEventListener("pointerdown",function(e){sx=e.clientX;moved=false});
+  sw.addEventListener("pointerup",function(e){if(sx===null)return;var dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50){step(dx<0?1:-1);moved=true}});
+  sw.addEventListener("click",function(){if(moved){moved=false;return}lbShow()});
+  lb.addEventListener("click",function(){lb.hidden=true});
+  addEventListener("keydown",function(e){
+    if(!lb.hidden){if(e.key==="Escape")lb.hidden=true;if(e.key==="ArrowRight"){step(1);lbShow()}if(e.key==="ArrowLeft"){step(-1);lbShow()}}
+  });
+  /* mobile download bar */
+  var mc=$("mcta"),dlS=$("download");
+  addEventListener("scroll",function(){var y=scrollY,r=dlS?dlS.getBoundingClientRect():null,near=r&&r.top<innerHeight*.8&&r.bottom>0;mc.classList.toggle("on",y>600&&!near)},{passive:true});
+  /* nav scroll-spy */
+  if("IntersectionObserver" in window){
+    var links={};document.querySelectorAll("nav a.l").forEach(function(a){links[a.getAttribute("href")]=a});
+    var sp=new IntersectionObserver(function(es){es.forEach(function(e){var a=links["#"+e.target.id];if(a)a.classList.toggle("act",e.isIntersecting)})},{rootMargin:"-45% 0px -50% 0px"});
+    ["features","shots","backup","how","faq","contact"].forEach(function(id){var n=$(id);if(n)sp.observe(n)});
+  }
+})();
+
 /* ---------- config rendering ---------- */
 var HERO0={};
-var SECS=[["features","Features"],["backup","Online backup"],["how","How it works"],["reports","Reports"],["uses","Business types"],["faq","FAQ"],["contact","Contact"],["cta","Closing call to action"]];
+var SECS=[["stats","Numbers strip"],["features","Features"],["shots","Screens gallery"],["backup","Online backup"],["how","How it works"],["reports","Reports"],["uses","Business types"],["faq","FAQ"],["contact","Contact"],["cta","Closing call to action"]];
 var DOC={t:document.title,d:(document.querySelector("meta[name=description]")||{}).content||""};
 function link(t,u,c){var a=el("a",t,c);a.href=u;a.rel="noopener";a.target="_blank";return a}
 function render(){
@@ -103,6 +198,7 @@ function render(){
   var se=c.seo||{};document.title=se.title||DOC.t;var md=document.querySelector('meta[name=description]');if(md)md.setAttribute("content",se.desc||DOC.d);
   var mt=c.maint||{};$("mntText").textContent=mt.text||"We are making improvements and will be back soon.";$("mnt").hidden=!(mt.on&&location.hash!==ROUTE);
   if(c.footer)$("fText").textContent=c.footer;
+  $("fPhone").textContent=c.phone||"Number coming soon";var fm=$("fMail");fm.hidden=!c.email;if(c.email){fm.textContent=c.email;fm.href="mailto:"+c.email}
   var pr=c.pre||{};try{localStorage.setItem("tvx_pre",JSON.stringify({on:pr.on!==false,once:!!pr.once,sub:pr.sub||""}))}catch(e){}
   /* contact */
   var act=$("cAct"),inf=$("cInfo");act.textContent="";inf.textContent="";
@@ -114,16 +210,31 @@ function render(){
   if(c.hours)card("Opening hours",el("span",c.hours));
   ["cSocial","fSocial"].forEach(function(id){var b=$(id);b.textContent="";var so=c.social||{};[["Facebook","facebook"],["Instagram","instagram"],["YouTube","youtube"],["TikTok","tiktok"]].forEach(function(p){if(okUrl(so[p[1]]))b.appendChild(link(p[0],so[p[1]]))})});
   /* shots */
-  var sh=c.shots||[],st=$("shotTrack");st.textContent="";$("shots").hidden=!sh.length;
-  sh.forEach(function(u){var f=el("div",null,"phf"),i=document.createElement("img");i.src=u;i.alt="TRIVOX POS screenshot";i.loading="lazy";f.appendChild(i);st.appendChild(f)});
+  var list=nshots(c.shots);buildShow(list);
+    var fx=c.fx||{};$("net").style.display=fx.net===false?"none":"";$("cglow").classList.toggle("off",fx.glow===false);FXT=fx.tilt!==false;
   /* plans */
   var pl=c.plans||[],pg=$("planGrid");pg.textContent="";$("plans").hidden=!pl.length;
   pl.forEach(function(p){var d=el("div",null,"plan rv in"+(p.featured?" f":""));d.appendChild(el("h3",p.name));var pr=el("div",p.price,"pr");if(p.period)pr.appendChild(el("small"," "+p.period));d.appendChild(pr);var u=el("ul");(p.features||[]).forEach(function(f){u.appendChild(el("li",f))});d.appendChild(u);var b=el("a","Get started","btn "+(p.featured?"p":"g"));b.href="#contact";d.appendChild(b);pg.appendChild(d)});
   /* faq */
   if((c.faq||[]).length){var fl=$("faqList");fl.textContent="";c.faq.forEach(function(q){var d=el("details",null,"rv in");d.appendChild(el("summary",q.q));d.appendChild(el("p",q.a));fl.appendChild(d)})}
 }
+var FXT=true,showT,showI=0,showKey="",showGo=null,showN=0,showList=[];
+function nshots(a){return(a||[]).map(function(x,i){return typeof x==="string"?{src:x,title:"Screen "+(i+1),desc:""}:x}).filter(function(x){return x&&x.src})}
+function buildShow(list){
+  $("shots").hidden=!list.length||(CFG.sections||{}).shots===false;
+  var key=JSON.stringify(list);if(key===showKey)return;showKey=key;
+  var tabs=$("shotTabs"),stage=$("shotStage"),dots=$("shotDots");tabs.textContent="";stage.textContent="";dots.textContent="";clearInterval(showT);if(!list.length)return;
+  list.forEach(function(x,i){
+    var b=el("button",x.title||"Screen "+(i+1),"stab");b.type="button";b.setAttribute("role","tab");b.appendChild(el("i"));b.onclick=function(){go(i)};tabs.appendChild(b);
+    var im=document.createElement("img");im.src=x.src;im.alt=x.title||"TRIVOX POS screen";if(i)im.loading="lazy";stage.appendChild(im);var d=el("button");d.type="button";d.setAttribute("aria-label","Show screen "+(i+1));d.onclick=function(){go(i)};dots.appendChild(d)});
+  function go(i){showI=i;var bs=tabs.children,is=stage.children;for(var k=0;k<bs.length;k++){bs[k].classList.remove("on");is[k].classList.toggle("on",k===i);dots.children[k].classList.toggle("on",k===i)}
+    void tabs.offsetWidth;bs[i].classList.add("on");$("shotDesc").textContent=list[i].desc||"";$("shotCnt").textContent=(i+1)+" / "+list.length;
+    clearInterval(showT);if(!reduce&&list.length>1)showT=setInterval(function(){if(document.querySelector(".show:hover"))return;go((showI+1)%list.length)},5000)}
+  showGo=go;showN=list.length;showList=list;
+  go(0);
+}
 function load(){
-  fetch("config.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){CFG=Object.assign({},DEFAULT,j)}).catch(function(){}).then(function(){render();fillAdmin()});
+  fetch("config.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){CFG=Object.assign({},DEFAULT,j)}).catch(function(){}).then(function(){render();fillAdmin();seoRuntime(CFG)});
 }
 
 window.addEventListener("message",function(e){if(!PREVIEW||e.source!==parent||!e.data||!e.data.tvx)return;CFG=Object.assign({},DEFAULT,e.data.cfg);render()});
@@ -134,11 +245,26 @@ function say(t,e){amsg.textContent=t;amsg.className="msg"+(e?" e":"")}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k)||"";localStorage.setItem(k,v)}catch(e){return""}}
 function sha(t){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join("")})}
 function repoNorm(t){return String(t||"").trim().replace(/^https?:\/\/(www\.)?github\.com\//i,"").replace(/\.git$/i,"").replace(/\/+$/,"").split("/").slice(0,2).join("/")}
+function detectRepo(){var h=location.hostname;if(!/\.github\.io$/i.test(h))return"";var o=h.split(".")[0],seg=location.pathname.split("/").filter(Boolean)[0];return(seg&&!/\.\w+$/.test(seg))?o+"/"+seg:o+"/"+o+".github.io"}
+function conn(){var c=$("conn"),repo=repoNorm($("gr").value),tok=$("gt").value.trim();if(repo&&tok){c.textContent="GitHub: saved on this device ("+repo+")";c.className="conn ok"}else{c.textContent="GitHub: not set up yet";c.className="conn no"}}
+function saveConn(){ls("tvx_repo",repoNorm($("gr").value));ls("tvx_br",$("gb").value.trim());ls("tvx_tok",$("gt").value.trim());conn()}
 function V(id,x){var n=$(id);if(x===undefined)return n.value.trim();n.value=x||""}
 function plansToText(p){return(p||[]).map(function(x){return[x.name,x.price,x.period||"",(x.features||[]).join("; "),x.featured?"*":""].join(" | ")}).join("\n")}
 function textToPlans(t){return t.split("\n").map(function(l){var a=l.split("|").map(function(x){return x.trim()});if(!a[0]||!a[1])return null;return{name:a[0],price:a[1],period:a[2]||"",features:(a[3]||"").split(";").map(function(x){return x.trim()}).filter(Boolean),featured:a[4]==="*"}}).filter(Boolean)}
 function faqToText(f){return(f||[]).map(function(x){return x.q+" | "+x.a}).join("\n")}
 function textToFaq(t){return t.split("\n").map(function(l){var i=l.indexOf("|");if(i<1)return null;var q=l.slice(0,i).trim(),a=l.slice(i+1).trim();return q&&a?{q:q,a:a}:null}).filter(Boolean)}
+function shotsUI(){
+  var box=$("shList");box.textContent="";
+  if(!workShots.length){box.appendChild(el("div","No screens yet.","hint"));return}
+  workShots.forEach(function(x,i){
+    var r=el("div",null,"hr"),sp=el("span"),im=document.createElement("img");im.src=x.src;im.alt="";sp.appendChild(im);
+    var col=el("div");col.style.display="grid";col.style.gap="6px";
+    var ti=document.createElement("input");ti.value=x.title||"";ti.placeholder="Caption";ti.oninput=function(){x.title=ti.value};
+    var de=document.createElement("input");de.value=x.desc||"";de.placeholder="Short description";de.oninput=function(){x.desc=de.value};
+    col.appendChild(ti);col.appendChild(de);sp.appendChild(col);
+    var bx=el("span"),up=el("button","Up");up.onclick=function(){if(i){var t=workShots[i];workShots[i]=workShots[i-1];workShots[i-1]=t;shotsUI()}};
+    var rm=el("button","Remove");rm.onclick=function(){workShots.splice(i,1);shotsUI()};bx.appendChild(up);bx.appendChild(rm);r.appendChild(sp);r.appendChild(bx);box.appendChild(r)});
+}
 function listUI(id,arr,label,thumb){
   var box=$(id);box.textContent="";
   if(!arr.length){box.appendChild(el("div","Nothing here yet.","hint"));return}
@@ -154,13 +280,14 @@ function fillAdmin(){
   V("pl",plansToText(c.plans));V("fq",faqToText(c.faq));
   var th=c.theme||{},pr=c.pre||{},sc=c.sections||{},se=c.seo||{},mt=c.maint||{};
   $("c1").value=th.accent||"#1f6bff";$("c2").value=th.glow||"#5ce1ff";$("pe").checked=pr.on!==false;$("po").checked=!!pr.once;V("ps",pr.sub);V("ft",c.footer);
-  V("se",se.title);V("sd",se.desc);$("mn").checked=!!mt.on;V("mt",mt.text);
+  V("se",se.title);V("sd",se.desc);V("su",se.url||autoSite());V("sn",se.name);V("gsc",se.gsc);V("gf",se.gscFile);V("bg",se.bing);$("ix").checked=se.index!==false;$("mn").checked=!!mt.on;V("mt",mt.text);
   var sb=$("secBox");sb.textContent="";SECS.forEach(function(p){var l=el("label",null,"ck");var i=document.createElement("input");i.type="checkbox";i.checked=sc[p[0]]!==false;i.setAttribute("data-sec",p[0]);l.appendChild(i);l.appendChild(document.createTextNode(" "+p[1]));sb.appendChild(l)});
-  workHist=(c.history||[]).slice();workShots=(c.shots||[]).slice();
+  workHist=(c.history||[]).slice();workShots=nshots(c.shots).map(function(x){return Object.assign({},x)});
   listUI("hiList",workHist,function(x){return"Version "+x.version+(x.date?" · "+fmtDate(x.date):"")});
-  listUI("shList",workShots,null,true);
-  V("gr",ls("tvx_repo"));V("gb",ls("tvx_br")||"main");V("gt",ls("tvx_tok"));
-  dash();
+  shotsUI();
+  V("gr",ls("tvx_repo")||c.repo||detectRepo());V("gb",ls("tvx_br")||"main");V("gt",ls("tvx_tok"));if(V("gr"))ls("tvx_repo",repoNorm(V("gr")));
+  var fx=c.fx||{};$("fxn").checked=fx.net!==false;$("fxg").checked=fx.glow!==false;$("fxt").checked=fx.tilt!==false;conn();
+  apkShow();dash();
   $("cur").textContent=c.version?"Live now: version "+c.version+(c.date?" ("+fmtDate(c.date)+")":""):"Nothing published yet.";
   $("relHint").textContent="Keep the version unchanged to update only notes or other settings.";
 }
@@ -169,17 +296,17 @@ function route(){
   if(PREVIEW)return;
   $("mnt").hidden=!((CFG.maint||{}).on&&location.hash!==ROUTE);
   var on=location.hash===ROUTE,a=$("adm");a.classList.toggle("on",on);a.setAttribute("aria-hidden",on?"false":"true");
-  if(!on)return;var ok=false;try{ok=sessionStorage.getItem("tvx")==="1"}catch(e){}
+  if(!on)return;var ok=false;try{ok=sessionStorage.getItem("tvx")==="1"||(+ls("tvx_auth")>Date.now())}catch(e){}
   $("gate").style.display=ok?"none":"";$("panel").style.display=ok?"":"none";
   if(!ok)setTimeout(function(){$("key").focus()},50);
 }
 $("unlock").onclick=function(){
   var k=$("key").value.trim();
   var chk=CFG.keyHash?sha(k).then(function(h){return h===CFG.keyHash}):Promise.resolve(k===KEY);
-  chk.then(function(ok){if(ok){try{sessionStorage.setItem("tvx","1")}catch(e){}$("key").value="";$("gmsg").textContent="";route()}else $("gmsg").textContent="That key is not correct. Check it and try again."});
+  chk.then(function(ok){if(ok){try{sessionStorage.setItem("tvx","1")}catch(e){}if($("rem").checked)ls("tvx_auth",String(Date.now()+30*864e5));$("key").value="";$("gmsg").textContent="";route()}else $("gmsg").textContent="That key is not correct. Check it and try again."});
 };
 $("key").addEventListener("keydown",function(e){if(e.key==="Enter")$("unlock").click()});
-$("logout").onclick=function(){try{sessionStorage.removeItem("tvx")}catch(e){}location.hash="#top";route()};
+$("logout").onclick=function(){try{sessionStorage.removeItem("tvx")}catch(e){}ls("tvx_auth","0");location.hash="#top";route()};
 $("ci").onchange=function(){var f=this.files[0];if(!f)return;f.text().then(function(t){CFG=Object.assign({},DEFAULT,JSON.parse(t));render();fillAdmin();say("Config imported. Review it, then publish.")}).catch(function(){say("That file is not a valid config.json.",1)})};
 
 function secState(){var o={};document.querySelectorAll("[data-sec]").forEach(function(i){if(!i.checked)o[i.getAttribute("data-sec")]=false});return o}
@@ -191,7 +318,7 @@ function build(apk,size,newShots){
     phone:V("ph"),whatsapp:V("wa").replace(/\D/g,""),email:V("em"),address:V("ad"),hours:V("hr"),
     social:{facebook:V("sf"),instagram:V("si"),youtube:V("sy"),tiktok:V("st")},
     announce:{on:$("an").checked,text:V("at"),link:V("al")},hero:{tag:V("ht"),title:V("hh"),sub:V("hs")},
-    theme:{accent:$("c1").value==="#1f6bff"?"":$("c1").value,glow:$("c2").value==="#5ce1ff"?"":$("c2").value},pre:{on:$("pe").checked,once:$("po").checked,sub:V("ps")},sections:secState(),seo:{title:V("se"),desc:V("sd")},maint:{on:$("mn").checked,text:V("mt")},footer:V("ft"),
+    repo:repoNorm(V("gr")),fx:{net:$("fxn").checked,glow:$("fxg").checked,tilt:$("fxt").checked},theme:{accent:$("c1").value==="#1f6bff"?"":$("c1").value,glow:$("c2").value==="#5ce1ff"?"":$("c2").value},pre:{on:$("pe").checked,once:$("po").checked,sub:V("ps")},sections:secState(),seo:{title:V("se"),desc:V("sd"),url:normUrl(V("su")),name:V("sn"),gsc:V("gsc"),gscFile:V("gf"),bing:V("bg"),index:$("ix").checked},maint:{on:$("mn").checked,text:V("mt")},footer:V("ft"),
     plans:textToPlans(V("pl")),faq:textToFaq(V("fq")),shots:workShots.concat(newShots||[]),history:hist.slice(0,8),keyHash:old.keyHash||""};
   if(nk&&nk.length>=4)return sha(nk).then(function(h){cfg.keyHash=h;return cfg});
   return Promise.resolve(cfg);
@@ -242,13 +369,72 @@ $("pub").onclick=function(){
     return chain.then(function(){return build(r.url,r.size,added)});
   }).then(function(cfg){
     say("Saving site settings…");
-    return putFile(repo,br,tok,"config.json",btoa(unescape(encodeURIComponent(JSON.stringify(cfg,null,2)+"\n"))),"Update TRIVOX POS site").then(function(){CFG=cfg;render();fillAdmin();$("apk").value="";$("shf").value="";$("lnk").value="";$("nk").value="";say("Published. GitHub Pages takes about a minute to update the live site.")});
+    return putFile(repo,br,tok,"config.json",btoa(unescape(encodeURIComponent(JSON.stringify(cfg,null,2)+"\n"))),"Update TRIVOX POS site").then(function(){CFG=cfg;render();fillAdmin();$("apk").value="";$("shf").value="";$("lnk").value="";$("nk").value="";return pushSeo(repo,br,tok,cfg).then(function(done){say("Published"+(done?" and SEO files updated":"")+". GitHub Pages takes about a minute to update the live site."+(done?"":" Add your website address in SEO & status to create the sitemap."))},function(e){say("Published, but the SEO files could not be updated: "+((e&&e.message)||"error"),1)})});
   }).catch(function(e){
     var m=(e&&e.message)||"Something went wrong.";
     if(e&&e.status===401)m="GitHub rejected the token. Create a new one with Contents write access.";
     say(m,1);
   }).then(function(){btn.disabled=false});
 };
+
+/* remove APK */
+function apkShow(){$("apkNow").textContent=CFG.apk?CFG.apk:"No APK is live on the site."}
+function delFile(repo,br,tok,url){
+  var m=url.match(/\/releases\/download\/([^\/]+)\/([^\/?#]+)/);
+  if(m){var tag=decodeURIComponent(m[1]),name=decodeURIComponent(m[2]);
+    return gh("/repos/"+repo+"/releases/tags/"+encodeURIComponent(tag),{},tok).then(function(r){var a=(r.assets||[]).filter(function(x){return x.name===name})[0];if(!a)return;return gh("/repos/"+repo+"/releases/assets/"+a.id,{method:"DELETE"},tok)})}
+  var base=location.href.split("#")[0].replace(/[^\/]*$/,"");
+  if(url.indexOf(base)===0){var path=decodeURIComponent(url.slice(base.length).split("?")[0]);
+    return gh("/repos/"+repo+"/contents/"+path+"?ref="+encodeURIComponent(br),{},tok).then(function(cur){return gh("/repos/"+repo+"/contents/"+path,{method:"DELETE",body:JSON.stringify({message:"Remove APK",sha:cur.sha,branch:br})},tok)})}
+  return Promise.resolve();
+}
+$("apkClr").onclick=function(){$("apk").value="";$("lnk").value="";say("Selected file and link cleared.")};
+var rmArm=false,rmT;
+$("apkRm").onclick=function(){
+  var b=this;
+  if(!rmArm){rmArm=true;b.textContent="Click again to confirm";clearTimeout(rmT);rmT=setTimeout(function(){rmArm=false;b.textContent="Remove current APK from site"},4000);return}
+  rmArm=false;b.textContent="Remove current APK from site";
+  var repo=repoNorm(V("gr")),br=V("gb")||"main",tok=V("gt"),old=CFG.apk;
+  if(!old)return say("There is no APK on the site to remove.",1);
+  if(!tok||!/^[\w.-]+\/[\w.-]+$/.test(repo))return say("To remove it, enter your repository and token in the GitHub & security tab. Or edit config.json and set \"apk\" to an empty value.",1);
+  var del=$("apkDel").checked;b.disabled=true;say("Removing…");
+  build("","",[]).then(function(cfg){
+    cfg.apk="";cfg.size="";
+    var p=del?delFile(repo,br,tok,old):Promise.resolve();
+    return p.then(function(){return putFile(repo,br,tok,"config.json",btoa(unescape(encodeURIComponent(JSON.stringify(cfg,null,2)+"\n"))),"Remove APK")}).then(function(){CFG=cfg;render();fillAdmin();$("apk").value="";$("lnk").value="";say("APK removed from the site"+(del?" and deleted from GitHub":"")+". The live site updates in about a minute.")});
+  }).catch(function(e){say((e&&e.message)||"Something went wrong.",1)}).then(function(){b.disabled=false});
+};
+
+/* SEO files */
+function pushSeo(repo,br,tok,cfg){
+  var se=cfg.seo||{},u=normUrl(se.url);if(!u)return Promise.resolve(false);
+  var enc=function(t){return btoa(unescape(encodeURIComponent(t)))},now=new Date().toISOString().slice(0,10),idx=se.index!==false;
+  var rob="User-agent: *\n"+(idx?"Allow: /\n":"Disallow: /\n")+"\nSitemap: "+u+"sitemap.xml\n";
+  var imgs=nshots(cfg.shots).map(function(x){return"    <image:image><image:loc>"+esc(absUrl(u,x.src))+"</image:loc><image:title>"+esc(x.title||"TRIVOX POS screen")+"</image:title></image:image>"});
+  imgs.unshift("    <image:image><image:loc>"+esc(u+"og-image.png")+"</image:loc><image:title>TRIVOX POS</image:title></image:image>");
+  var sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n  <url>\n    <loc>'+esc(u)+'</loc>\n    <lastmod>'+now+'</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n'+imgs.join("\n")+"\n  </url>\n</urlset>\n";
+  var p=putFile(repo,br,tok,"robots.txt",enc(rob),"Update robots.txt").then(function(){return putFile(repo,br,tok,"sitemap.xml",enc(sm),"Update sitemap.xml")});
+  var gf=(se.gscFile||"").trim();
+  if(/^google[0-9a-f]+\.html$/i.test(gf))p=p.then(function(){return putFile(repo,br,tok,gf,enc("google-site-verification: "+gf),"Add Google verification file")});
+  return p.then(function(){return gh("/repos/"+repo+"/contents/index.html?ref="+encodeURIComponent(br),{},tok)}).then(function(cur){
+    var html=decodeURIComponent(escape(atob(String(cur.content).replace(/\s/g,""))));
+    if(html.indexOf("<!--SEO-START-->")<0||html.indexOf("<!--SEO-END-->")<0)throw{message:"index.html in your repository is an older version without SEO markers. Upload the new index.html first."};
+    var out=html.replace(/<!--SEO-START-->[\s\S]*?<!--SEO-END-->/,function(){return"<!--SEO-START-->\n"+seoBlock(cfg,u)+"\n<!--SEO-END-->"});
+    return gh("/repos/"+repo+"/contents/index.html",{method:"PUT",body:JSON.stringify({message:"Update SEO tags",content:enc(out),sha:cur.sha,branch:br})},tok);
+  }).then(function(){return true});
+}
+$("seoPush").onclick=function(){$("pub").click()};
+
+/* github connection: enter once */
+["gr","gb","gt"].forEach(function(id){$(id).addEventListener("input",saveConn)});
+$("gtest").onclick=function(){
+  saveConn();var repo=repoNorm($("gr").value),tok=$("gt").value.trim();
+  if(!repo||!tok)return say("Enter the repository and the token first.",1);
+  say("Testing…");
+  gh("/repos/"+repo,{},tok).then(function(r){var w=r.permissions&&r.permissions.push===false;say(w?"Connected to "+r.full_name+", but this token cannot write. Set Contents to Read and write.":"Connected to "+r.full_name+". Saved on this device, so you will not need to enter it again.",w)}).catch(function(e){say((e&&e.status===404)?"Repository not found, or the token does not cover it. Check the name and the token's repository access.":(e&&e.message)||"Could not connect.",1)});
+};
+$("gforget").onclick=function(){ls("tvx_tok","");$("gt").value="";conn();say("Token removed from this device.")};
+
 /* dashboard */
 function dash(){
   var c=CFG,g=$("dg");if(!g)return;g.textContent="";

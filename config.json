@@ -1,62 +1,20 @@
 {
-  "version": "1.0.4",
-  "date": "2026-12-16",
-  "notes": "Public release of TRIVOX POS.",
-  "apk": "https://github.com/Muhammad032654550/trivox-pos-website1/releases/download/trivoxpos/TrivoxPOS-v1.1.0-universal-signed.apk",
+  "version": "",
+  "date": "",
+  "notes": "",
+  "apk": "",
   "size": "",
   "minAndroid": "",
-  "phone": "+923264088500",
-  "whatsapp": "923264088500",
-  "email": "mbinahsan5@gmail.com",
-  "address": "Lahore, Pakistan",
+  "phone": "",
+  "whatsapp": "",
+  "email": "",
+  "address": "",
   "hours": "",
-  "social": {
-    "facebook": "",
-    "instagram": "",
-    "youtube": "",
-    "tiktok": ""
-  },
-  "announce": {
-    "on": false,
-    "text": "",
-    "link": ""
-  },
-  "hero": {
-    "tag": "",
-    "title": "",
-    "sub": ""
-  },
-  "theme": {
-    "accent": "",
-    "glow": ""
-  },
-  "pre": {
-    "on": true,
-    "once": false,
-    "sub": ""
-  },
-  "sections": {},
-  "seo": {
-    "title": "",
-    "desc": ""
-  },
-  "maint": {
-    "on": false,
-    "text": ""
-  },
-  "footer": "",
+  "repo": "",
+  "social": {},
+  "announce": {"on": false, "text": "", "link": ""},
+  "hero": {},
   "plans": [],
   "faq": [],
-  "shots": [
-    "shots/1797401750543-0-2.PNG",
-    "shots/1797401753755-1-11.PNG"
-  ],
-  "history": [
-    {
-      "version": "1.0.0",
-      "date": "2026-12-15",
-      "apk": "https://github.com/Muhammad032654550/trivox-pos-website1/releases/download/trivoxpos/app-debug.apk"
-    }
-  ],
-  "keyHash": ""
+  "history": []
 }
