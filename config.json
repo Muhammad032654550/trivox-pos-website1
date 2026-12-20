@@ -10,11 +10,82 @@
   "email": "",
   "address": "",
   "hours": "",
-  "repo": "",
-  "social": {},
-  "announce": {"on": false, "text": "", "link": ""},
-  "hero": {},
+  "social": {
+    "facebook": "",
+    "instagram": "",
+    "youtube": "",
+    "tiktok": ""
+  },
+  "announce": {
+    "on": false,
+    "text": "",
+    "link": ""
+  },
+  "hero": {
+    "tag": "",
+    "title": "",
+    "sub": ""
+  },
+  "repo": "Muhammad032654550/trivox-pos-website1",
+  "fx": {
+    "net": true,
+    "glow": true,
+    "tilt": true
+  },
+  "theme": {
+    "accent": "",
+    "glow": ""
+  },
+  "pre": {
+    "on": true,
+    "once": false,
+    "sub": ""
+  },
+  "sections": {},
+  "seo": {
+    "title": "",
+    "desc": "",
+    "url": "https://trivoxpos.site/",
+    "name": "",
+    "gsc": "",
+    "gscFile": "",
+    "bing": "",
+    "index": true
+  },
+  "maint": {
+    "on": false,
+    "text": ""
+  },
+  "footer": "",
   "plans": [],
   "faq": [],
-  "history": []
+  "shots": [
+    {
+      "src": "shots/floor-tables.jpg",
+      "title": "Floor & tables",
+      "desc": "A live floor map with table status, open bills and a QR code for every table."
+    },
+    {
+      "src": "shots/kitchen-display.jpg",
+      "title": "Kitchen display",
+      "desc": "Orders reach each station with colour timers, so nothing waits too long."
+    },
+    {
+      "src": "shots/menu-stock.jpg",
+      "title": "Menu & stock",
+      "desc": "SKUs, categories, low-stock alerts, reorder slips, shelf labels and Excel, CSV or JSON export."
+    },
+    {
+      "src": "shots/reports.jpg",
+      "title": "Reports",
+      "desc": "Daily pulse, net profit, average ticket, tender mix and your top-selling items."
+    },
+    {
+      "src": "shots/staff-signin.jpg",
+      "title": "Staff sign-in",
+      "desc": "Quick-switch staff or enter a 4-digit PIN. Cloud backups restore automatically on a new device."
+    }
+  ],
+  "history": [],
+  "keyHash": ""
 }
