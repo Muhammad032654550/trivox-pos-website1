@@ -4,7 +4,10 @@ var KEY="1432",ROUTE="#trivox-admin";
 var DEFSHOTS=[{src:"shots/floor-tables.jpg",title:"Floor & tables",desc:"A live floor map with table status, open bills and a QR code for every table."},{src:"shots/kitchen-display.jpg",title:"Kitchen display",desc:"Orders reach each station with colour timers, so nothing waits too long."},{src:"shots/menu-stock.jpg",title:"Menu & stock",desc:"SKUs, categories, low-stock alerts, reorder slips, shelf labels and Excel, CSV or JSON export."},{src:"shots/reports.jpg",title:"Reports",desc:"Daily pulse, net profit, average ticket, tender mix and your top-selling items."},{src:"shots/staff-signin.jpg",title:"Staff sign-in",desc:"Quick-switch staff or enter a 4-digit PIN. Cloud backups restore automatically on a new device."}];
 var DEFAULT={repo:"",fx:{},shots:DEFSHOTS,version:"",date:"",notes:"",apk:"",size:"",minAndroid:"",phone:"",whatsapp:"",email:"",address:"",hours:"",social:{},announce:{on:false,text:"",link:""},theme:{},pre:{},sections:{},seo:{},maint:{},footer:"",hero:{},plans:[],faq:[],history:[],keyHash:""};
 var CFG=DEFAULT;
-var $=function(i){return document.getElementById(i)};
+/* failsafe: never leave a black screen, even if files are out of date */
+setTimeout(function(){var p=document.getElementById("pre");if(p&&p.parentNode)p.parentNode.removeChild(p);document.body.classList.remove("loading")},9000);
+var STUB=document.createElement("div");
+var $=function(i){return document.getElementById(i)||STUB};
 var PREVIEW=location.hash==="#preview";
 var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
 function el(t,x,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
@@ -150,7 +153,7 @@ function seoRuntime(c){
   $("shNext").onclick=function(e){e.stopPropagation();step(1)};
   var lb=$("lb");
   function lbShow(){var x=showList[showI];if(!x)return;$("lbi").src=x.src;$("lbi").alt=x.title||"";$("lbc").textContent=(x.title||"")+(x.desc?" · "+x.desc:"");lb.hidden=false}
-  var sw=document.querySelector(".swin"),sx=null,moved=false;
+  var sw=document.querySelector(".swin")||STUB,sx=null,moved=false;
   sw.addEventListener("pointerdown",function(e){sx=e.clientX;moved=false});
   sw.addEventListener("pointerup",function(e){if(sx===null)return;var dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50){step(dx<0?1:-1);moved=true}});
   sw.addEventListener("click",function(){if(moved){moved=false;return}lbShow()});
@@ -226,7 +229,7 @@ function buildShow(list){
   var tabs=$("shotTabs"),stage=$("shotStage"),dots=$("shotDots");tabs.textContent="";stage.textContent="";dots.textContent="";clearInterval(showT);if(!list.length)return;
   list.forEach(function(x,i){
     var b=el("button",x.title||"Screen "+(i+1),"stab");b.type="button";b.setAttribute("role","tab");b.appendChild(el("i"));b.onclick=function(){go(i)};tabs.appendChild(b);
-    var im=document.createElement("img");im.src=x.src;im.alt=x.title||"TRIVOX POS screen";if(i)im.loading="lazy";stage.appendChild(im);var d=el("button");d.type="button";d.setAttribute("aria-label","Show screen "+(i+1));d.onclick=function(){go(i)};dots.appendChild(d)});
+    var im=document.createElement("img");im.src=x.src;im.alt=x.title||"TRIVOX POS screen";if(i)im.loading="lazy";im.onerror=function(){stage.setAttribute("data-err","1");console.warn("TRIVOX: picture not found: "+x.src)};im.onload=function(){stage.removeAttribute("data-err")};stage.appendChild(im);var d=el("button");d.type="button";d.setAttribute("aria-label","Show screen "+(i+1));d.onclick=function(){go(i)};dots.appendChild(d)});
   function go(i){showI=i;var bs=tabs.children,is=stage.children;for(var k=0;k<bs.length;k++){bs[k].classList.remove("on");is[k].classList.toggle("on",k===i);dots.children[k].classList.toggle("on",k===i)}
     void tabs.offsetWidth;bs[i].classList.add("on");$("shotDesc").textContent=list[i].desc||"";$("shotCnt").textContent=(i+1)+" / "+list.length;
     clearInterval(showT);if(!reduce&&list.length>1)showT=setInterval(function(){if(document.querySelector(".show:hover"))return;go((showI+1)%list.length)},5000)}

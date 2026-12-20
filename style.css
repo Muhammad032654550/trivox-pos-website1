@@ -330,3 +330,7 @@ footer{padding:64px 0 28px;background:linear-gradient(180deg,transparent,#050e26
 .mcta.on{transform:translate(-50%,0)}
 @media(max-width:700px){.mcta{display:block}.totop{bottom:76px}.fgrid{grid-template-columns:1fr 1fr}.fb{grid-column:1/-1}}
 footer .wrap{display:block}
+
+/* v8 recovery */
+.swin{background:#071230}
+.simg[data-err]:after{content:"This picture was not found on your site. Upload the “shots” folder from the zip to your GitHub repository.";position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center;color:var(--mut);font-size:15px;z-index:3}
