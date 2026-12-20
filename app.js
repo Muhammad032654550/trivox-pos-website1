@@ -257,7 +257,7 @@ function shotsUI(){
   var box=$("shList");box.textContent="";
   if(!workShots.length){box.appendChild(el("div","No screens yet.","hint"));return}
   workShots.forEach(function(x,i){
-    var r=el("div",null,"hr"),sp=el("span"),im=document.createElement("img");im.src=x.src;im.alt="";sp.appendChild(im);
+    var r=el("div",null,"hr"),sp=el("span"),im=document.createElement("img");im.src=x.pv||x.src;im.alt="";sp.appendChild(im);
     var col=el("div");col.style.display="grid";col.style.gap="6px";
     var ti=document.createElement("input");ti.value=x.title||"";ti.placeholder="Caption";ti.oninput=function(){x.title=ti.value};
     var de=document.createElement("input");de.value=x.desc||"";de.placeholder="Short description";de.oninput=function(){x.desc=de.value};
@@ -319,7 +319,7 @@ function build(apk,size,newShots){
     social:{facebook:V("sf"),instagram:V("si"),youtube:V("sy"),tiktok:V("st")},
     announce:{on:$("an").checked,text:V("at"),link:V("al")},hero:{tag:V("ht"),title:V("hh"),sub:V("hs")},
     repo:repoNorm(V("gr")),fx:{net:$("fxn").checked,glow:$("fxg").checked,tilt:$("fxt").checked},theme:{accent:$("c1").value==="#1f6bff"?"":$("c1").value,glow:$("c2").value==="#5ce1ff"?"":$("c2").value},pre:{on:$("pe").checked,once:$("po").checked,sub:V("ps")},sections:secState(),seo:{title:V("se"),desc:V("sd"),url:normUrl(V("su")),name:V("sn"),gsc:V("gsc"),gscFile:V("gf"),bing:V("bg"),index:$("ix").checked},maint:{on:$("mn").checked,text:V("mt")},footer:V("ft"),
-    plans:textToPlans(V("pl")),faq:textToFaq(V("fq")),shots:workShots.concat(newShots||[]),history:hist.slice(0,8),keyHash:old.keyHash||""};
+    plans:textToPlans(V("pl")),faq:textToFaq(V("fq")),shots:workShots.map(function(x){return{src:x.src,title:x.title||"",desc:x.desc||""}}).concat(newShots||[]),history:hist.slice(0,8),keyHash:old.keyHash||""};
   if(nk&&nk.length>=4)return sha(nk).then(function(h){cfg.keyHash=h;return cfg});
   return Promise.resolve(cfg);
 }
@@ -424,6 +424,23 @@ function pushSeo(repo,br,tok,cfg){
   }).then(function(){return true});
 }
 $("seoPush").onclick=function(){$("pub").click()};
+/* pictures: auto upload + auto save */
+function shrink(f){return new Promise(function(res){
+  if(!/^image\/(png|jpeg|webp)$/.test(f.type))return res({blob:f,name:f.name});
+  var img=new Image(),u=URL.createObjectURL(f);
+  img.onload=function(){var k=Math.min(1,1600/img.naturalWidth),cv=document.createElement("canvas");cv.width=Math.round(img.naturalWidth*k);cv.height=Math.round(img.naturalHeight*k);var cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(img,0,0,cv.width,cv.height);cv.toBlob(function(b){URL.revokeObjectURL(u);res({blob:b||f,name:f.name.replace(/\.\w+$/,"")+".jpg"})},"image/jpeg",.86)};
+  img.onerror=function(){res({blob:f,name:f.name})};img.src=u})}
+$("shf").onchange=function(){
+  var inp=this,files=[].slice.call(inp.files);if(!files.length)return;
+  var repo=repoNorm(V("gr")),br=V("gb")||"main",tok=V("gt");
+  if(!repo||!tok){inp.value="";return say("Connect GitHub first: open the GitHub & security tab, enter the repository and token, then add the pictures again.",1)}
+  var chain=Promise.resolve(),n=files.length,btn=$("pub");btn.disabled=true;
+  files.forEach(function(f,i){chain=chain.then(function(){say("Uploading picture "+(i+1)+" of "+n+"…");return shrink(f)}).then(function(r){
+    var name="shots/"+Date.now()+"-"+i+"-"+r.name.replace(/[^\w.-]/g,"_");
+    return b64File(r.blob).then(function(b){return putFile(repo,br,tok,name,b,"Add screenshot")}).then(function(){workShots.push({src:name,title:r.name.replace(/\.\w+$/,"").replace(/[-_]+/g," "),desc:"",pv:URL.createObjectURL(r.blob)});shotsUI()})})});
+  chain.then(function(){inp.value="";btn.disabled=false;say("Pictures uploaded. Saving to your site…");btn.click()}).catch(function(e){btn.disabled=false;inp.value="";say("Picture upload failed: "+((e&&e.message)||"unknown error"),1)});
+};
+$("shSave").onclick=function(){$("pub").click()};
 $("seoCheck").onclick=function(){
   var u=normUrl(V("su"))||autoSite();if(!u)return say("Enter your website address first.",1);
   say("Checking…");var out=[];
