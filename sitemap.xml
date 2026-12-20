@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://YOURNAME.github.io/trivox-pos/</loc>
+    <loc>https://trivoxpos.site/</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image><image:loc>https://trivoxpos.site/og-image.png</image:loc><image:title>TRIVOX POS</image:title></image:image>
+    <image:image><image:loc>https://trivoxpos.site/shots/floor-tables.jpg</image:loc><image:title>Floor &amp; tables</image:title></image:image>
+    <image:image><image:loc>https://trivoxpos.site/shots/kitchen-display.jpg</image:loc><image:title>Kitchen display</image:title></image:image>
+    <image:image><image:loc>https://trivoxpos.site/shots/menu-stock.jpg</image:loc><image:title>Menu &amp; stock</image:title></image:image>
+    <image:image><image:loc>https://trivoxpos.site/shots/reports.jpg</image:loc><image:title>Reports</image:title></image:image>
+    <image:image><image:loc>https://trivoxpos.site/shots/staff-signin.jpg</image:loc><image:title>Staff sign-in</image:title></image:image>
   </url>
 </urlset>
