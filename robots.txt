@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Replace with your real address, or press "Update SEO files" in the admin panel
-Sitemap: https://YOURNAME.github.io/trivox-pos/sitemap.xml
+Sitemap: https://trivoxpos.site/sitemap.xml
